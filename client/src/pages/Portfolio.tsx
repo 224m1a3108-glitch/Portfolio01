@@ -31,18 +31,6 @@ export default function Portfolio() {
       {/* Custom Cursor */}
       <CustomCursor />
       
-      {/* Theme Toggle */}
-      <div className="fixed top-6 right-6 z-40">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={toggleTheme}
-          className="w-10 h-10 rounded-full border-border hover:border-primary/50 hover:bg-primary/10"
-          data-testid="button-theme-toggle"
-        >
-          {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-        </Button>
-      </div>
 
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-30 bg-background/80 backdrop-blur-sm border-b border-border/50">

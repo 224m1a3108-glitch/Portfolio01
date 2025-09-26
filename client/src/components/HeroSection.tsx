@@ -30,38 +30,69 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <ParticleBackground />
       
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div className="relative z-10 max-w-4xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
+          className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12"
         >
-          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-primary via-blue-400 to-primary bg-clip-text text-transparent animate-pulse">
-              {displayText}
-            </span>
-          </h1>
+          {/* Profile Photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="relative"
+          >
+            <div className="w-48 h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
+              {/* Placeholder for profile image - you'll need to provide your photo */}
+              <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary text-4xl lg:text-6xl font-bold">
+                GK
+              </div>
+              {/* When you add your photo, replace the div above with:
+              <img 
+                src="/path-to-your-photo.jpg" 
+                alt="Giridhar K" 
+                className="w-full h-full object-cover"
+              />
+              */}
+            </div>
+            {/* Glow effect around photo */}
+            <div className="absolute inset-0 rounded-full bg-primary/20 animate-pulse -z-10 blur-xl" />
+          </motion.div>
+
+          {/* Name and Title */}
+          <div className="text-center lg:text-left">
+            <h1 className="text-5xl lg:text-7xl font-bold text-foreground mb-4 tracking-tight">
+              <span className="bg-gradient-to-r from-primary via-blue-400 to-primary bg-clip-text text-transparent">
+                {displayText}
+              </span>
+            </h1>
+            
+            {showTypewriter && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <TypewriterText text={typewriterText} />
+              </motion.div>
+            )}
+          </div>
         </motion.div>
 
-        {showTypewriter && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <TypewriterText text={typewriterText} />
-          </motion.div>
-        )}
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
-          className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
+          className="text-center mt-8"
         >
-          Passionate about building AI-powered solutions and creating innovative software experiences. 
-          Currently pursuing B.Tech in Computer Science with expertise in Python, Machine Learning, and Data Analysis.
-        </motion.p>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Passionate about building AI-powered solutions and creating innovative software experiences. 
+            Currently pursuing B.Tech in Computer Science with expertise in Python, Machine Learning, and Data Analysis.
+          </p>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
