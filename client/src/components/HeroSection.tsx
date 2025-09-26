@@ -45,17 +45,12 @@ export default function HeroSection() {
             className="relative"
           >
             <div className="w-48 h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
-              {/* Placeholder for profile image - you'll need to provide your photo */}
-              <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center text-primary text-4xl lg:text-6xl font-bold">
-                GK
-              </div>
-              {/* When you add your photo, replace the div above with:
               <img 
-                src="/path-to-your-photo.jpg" 
-                alt="Giridhar K" 
-                className="w-full h-full object-cover"
+                src="/attached_assets/WhatsApp Image 2025-09-26 at 19.56.40_b6bfac79_1758896844350.jpg"
+                alt="Giridhar K - Computer Science Engineer"
+                className="w-full h-full object-cover object-center"
+                data-testid="profile-image"
               />
-              */}
             </div>
             {/* Glow effect around photo */}
             <div className="absolute inset-0 rounded-full bg-primary/20 animate-pulse -z-10 blur-xl" />
