@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import CustomCursor from '@/components/CustomCursor';
 import HeroSection from '@/components/HeroSection';
-import ExperienceTimeline from '@/components/ExperienceTimeline';
+import ExperienceSection from '@/components/ExperienceSection';
+import EducationSection from '@/components/EducationSection';
 import ProjectsGrid from '@/components/ProjectsGrid';
 import SkillsConstellation from '@/components/SkillsConstellation';
 import ContactForm from '@/components/ContactForm';
@@ -51,6 +52,7 @@ export default function Portfolio() {
             <div className="hidden md:flex items-center gap-8">
               <NavLink href="#home">Home</NavLink>
               <NavLink href="#experience">Experience</NavLink>
+              <NavLink href="#education">Education</NavLink>
               <NavLink href="#projects">Projects</NavLink>
               <NavLink href="#skills">Skills</NavLink>
               <NavLink href="#contact">Contact</NavLink>
@@ -66,7 +68,11 @@ export default function Portfolio() {
         </section>
         
         <section id="experience" className="bg-card/30">
-          <ExperienceTimeline />
+          <ExperienceSection />
+        </section>
+        
+        <section id="education">
+          <EducationSection />
         </section>
         
         <section id="projects">

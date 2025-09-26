@@ -5,45 +5,25 @@ import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Mail } from 'lucide-react';
 
 export default function HeroSection() {
-  const [glitchText, setGlitchText] = useState("GIRIDHAR K");
+  const [displayText, setDisplayText] = useState("");
   const [showTypewriter, setShowTypewriter] = useState(false);
+  const nameText = "Giridhar K";
   const typewriterText = "Computer Science Engineer | AI Enthusiast | Problem Solver";
 
   useEffect(() => {
-    // Glitch effect on the name
-    const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
-    let glitchInterval: NodeJS.Timeout;
+    // Simple fade-in animation for the name
+    let charIndex = 0;
+    const nameInterval = setInterval(() => {
+      setDisplayText(nameText.slice(0, charIndex + 1));
+      charIndex++;
+      
+      if (charIndex >= nameText.length) {
+        clearInterval(nameInterval);
+        setTimeout(() => setShowTypewriter(true), 500);
+      }
+    }, 150);
 
-    const startGlitch = () => {
-      let iteration = 0;
-      glitchInterval = setInterval(() => {
-        const originalText = "GIRIDHAR K";
-        let glitched = "";
-        
-        for (let i = 0; i < originalText.length; i++) {
-          if (iteration > i) {
-            glitched += originalText[i];
-          } else {
-            glitched += glitchChars[Math.floor(Math.random() * glitchChars.length)];
-          }
-        }
-        
-        setGlitchText(glitched);
-        iteration++;
-        
-        if (iteration > originalText.length + 5) {
-          clearInterval(glitchInterval);
-          setGlitchText("GIRIDHAR K");
-          setShowTypewriter(true);
-        }
-      }, 100);
-    };
-
-    const timer = setTimeout(startGlitch, 1000);
-    return () => {
-      clearTimeout(timer);
-      clearInterval(glitchInterval);
-    };
+    return () => clearInterval(nameInterval);
   }, []);
 
   return (
@@ -56,18 +36,18 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 font-mono tracking-wider">
-            <span className="text-primary" style={{ textShadow: '0 0 10px #00D4FF, 0 0 20px #00D4FF, 0 0 30px #00D4FF' }}>
-              {glitchText}
+          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 tracking-tight">
+            <span className="bg-gradient-to-r from-primary via-blue-400 to-primary bg-clip-text text-transparent animate-pulse">
+              {displayText}
             </span>
           </h1>
         </motion.div>
 
         {showTypewriter && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
             <TypewriterText text={typewriterText} />
           </motion.div>
@@ -134,15 +114,15 @@ function TypewriterText({ text }: { text: string }) {
       const timer = setTimeout(() => {
         setDisplayText(prev => prev + text[currentIndex]);
         setCurrentIndex(currentIndex + 1);
-      }, 50);
+      }, 80);
       return () => clearTimeout(timer);
     }
   }, [currentIndex, text]);
 
   return (
-    <p className="text-2xl text-primary mb-8 font-mono">
+    <p className="text-2xl text-primary mb-8 font-medium">
       {displayText}
-      <span className="animate-pulse">|</span>
+      <span className="animate-pulse text-primary">|</span>
     </p>
   );
 }
