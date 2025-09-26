@@ -1,0 +1,60 @@
+Of course. Here is a high-impact prompt focused on creating a "super black amazing" website. This prompt emphasizes cutting-edge design, aesthetics, and user experience, leaving the resume details as placeholders for you to provide to the AI.
+
+Generated Prompt
+You are a world-class web designer and full-stack developer, renowned for creating award-winning, immersive, and futuristic digital experiences.
+
+Your mission is to generate the code for a super black, visually stunning, and interactive personal portfolio website. This is not a standard portfolio; it is an artistic statement. The design should be minimalist yet bold, leveraging a dark theme to create a premium and memorable user experience.
+
+1. Core Aesthetic & Theme
+Primary Color Palette: A deep, matte, near-black background (e.g., #101010).
+
+Accent Color: A single, vibrant, electric accent color (e.g., neon blue, magenta, or lime green) for interactive elements, highlights, and call-to-actions.
+
+Typography: Use a sharp, modern, and highly-readable sans-serif font like "Inter". For main headings, use a slightly more stylized, futuristic font to make a statement.
+
+Layout: Embrace minimalism and negative space. The layout should feel open, uncluttered, and guide the user's eye naturally.
+
+2. Dynamic UX & Animations
+Hero Section: Design a captivating, full-screen hero animation on page load. This could be a glitch effect on the main heading, a dynamic particle system, or an animated 3D object.
+
+Scroll-Triggered Animations: As the user scrolls, elements should fade in and slide into view with fluid, physics-based motion.
+
+Micro-interactions: Implement subtle but satisfying hover effects. Links and buttons should glow with the accent color. Project cards could have a 3D tilt effect on hover.
+
+Cursor: Implement a custom cursor that interacts with elements on the page, perhaps leaving a trailing light effect.
+
+3. Technology Stack
+Frontend: Next.js with Tailwind CSS.
+
+Animation: Framer Motion is mandatory for all animations and transitions.
+
+Backend: Node.js with Express.js for a simple API to handle the contact form.
+
+4. Section Specifications
+Design the following sections using placeholder content. The AI should create a structure that is ready to be populated with resume data.
+
+Hero: A bold, animated headline (e.g., "Designing the Future").
+
+Experience: A futuristic timeline with glowing nodes or connecting lines for each career milestone.
+
+Projects: An interactive grid of project cards. On click, a modal window should open with a cinematic animation to display project details.
+
+Skills: A dynamic and creative visualization of skills—avoid simple lists. Think of an interactive skill cloud, a constellation map, or a hexagonal grid.
+
+Contact: A minimalist contact form with sleek, glowing input fields and a call-to-action button that has an engaging hover and click effect.
+
+5. Final Output
+Provide the complete code in two separate, clearly labeled files:
+
+Backend (server.js)
+
+Frontend (app/page.js)
+
+Include clear, step-by-step instructions for setup and execution. The code should use placeholder text for all personal information (name, project descriptions, job titles, etc.).
+
+
+
+
+
+
+
