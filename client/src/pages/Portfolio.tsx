@@ -3,6 +3,7 @@ import CustomCursor from '@/components/CustomCursor';
 import HeroSection from '@/components/HeroSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import EducationSection from '@/components/EducationSection';
+import CertificationsSection from '@/components/CertificationsSection';
 import ProjectsGrid from '@/components/ProjectsGrid';
 import SkillsConstellation from '@/components/SkillsConstellation';
 import ContactForm from '@/components/ContactForm';
@@ -41,6 +42,7 @@ export default function Portfolio() {
               <NavLink href="#home">Home</NavLink>
               <NavLink href="#experience">Experience</NavLink>
               <NavLink href="#education">Education</NavLink>
+              <NavLink href="#certifications">Certifications</NavLink>
               <NavLink href="#projects">Projects</NavLink>
               <NavLink href="#skills">Skills</NavLink>
               <NavLink href="#contact">Contact</NavLink>
@@ -61,6 +63,10 @@ export default function Portfolio() {
         
         <section id="education">
           <EducationSection />
+        </section>
+        
+        <section id="certifications" className="bg-card/30">
+          <CertificationsSection />
         </section>
         
         <section id="projects">

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import ParticleBackground from './ParticleBackground';
 import { Button } from '@/components/ui/button';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Download } from 'lucide-react';
 
 export default function HeroSection() {
   const [displayText, setDisplayText] = useState("");
@@ -48,7 +48,7 @@ export default function HeroSection() {
               <img 
                 src="/attached_assets/WhatsApp Image 2025-09-26 at 19.56.40_b6bfac79_1758896844350.jpg"
                 alt="Giridhar K - Computer Science Engineer"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-top scale-110"
                 data-testid="profile-image"
               />
             </div>
@@ -99,10 +99,34 @@ export default function HeroSection() {
             size="lg" 
             className="group relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary/90"
             data-testid="button-view-projects"
-            onClick={() => console.log('View Projects clicked')}
+            onClick={() => {
+              const projectsSection = document.getElementById('projects');
+              if (projectsSection) {
+                projectsSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
           >
             <span className="relative z-10">View My Projects</span>
             <div className="absolute inset-0 bg-gradient-to-r from-primary to-blue-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
+          </Button>
+
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="group border-primary text-primary hover:bg-primary/10"
+            data-testid="button-download-resume"
+            onClick={() => {
+              // Create a download link for the resume PDF
+              const link = document.createElement('a');
+              link.href = '/attached_assets/K GIRIDHAR (1)_1758895620008.pdf';
+              link.download = 'Giridhar_K_Resume.pdf';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }}
+          >
+            <Download size={20} className="mr-2" />
+            Download Resume
           </Button>
           
           <Button 
@@ -110,7 +134,12 @@ export default function HeroSection() {
             size="lg" 
             className="group border-primary text-primary hover:bg-primary/10"
             data-testid="button-contact"
-            onClick={() => console.log('Contact clicked')}
+            onClick={() => {
+              const contactSection = document.getElementById('contact');
+              if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
           >
             Get In Touch
           </Button>
